@@ -1,0 +1,53 @@
+import LocalFieldSelfAffine
+
+-- CartanAndEntropyCore.lean (11 theorems)
+#print axioms LocalFieldSelfAffine.det_upper_triangular_two
+#print axioms LocalFieldSelfAffine.upper_triangular_ball_inclusion
+#print axioms LocalFieldSelfAffine.discrete_radon_nikodym_expectation_le_one
+#print axioms LocalFieldSelfAffine.discrete_doob_stopping_tail_le
+#print axioms LocalFieldSelfAffine.kl_div_nonneg
+#print axioms LocalFieldSelfAffine.jensen_shannon_exact_identity
+#print axioms LocalFieldSelfAffine.finite_cond_entropy_eq_sub
+#print axioms LocalFieldSelfAffine.conditional_mutual_info_identity
+#print axioms LocalFieldSelfAffine.cleared_denominator_tv_identity
+#print axioms LocalFieldSelfAffine.pushforward_bayes_ratio_identity
+#print axioms LocalFieldSelfAffine.pushforward_bayes_ratio_log_identity
+
+-- ProjectiveSubfieldRigidity.lean (13 theorems)
+#print axioms LocalFieldSelfAffine.affine_commutator_pure_translation
+#print axioms LocalFieldSelfAffine.case3_commutator_mobius_factor
+#print axioms LocalFieldSelfAffine.case1_parallel_translation_formula
+#print axioms LocalFieldSelfAffine.mem_multiplierSubfield
+#print axioms LocalFieldSelfAffine.algebraMap_mem_multiplierSubfield
+#print axioms LocalFieldSelfAffine.multiplierSubfield_ne_top
+#print axioms LocalFieldSelfAffine.char2_subspace_eq_line
+#print axioms LocalFieldSelfAffine.char2_diag_conjugation_entries
+#print axioms LocalFieldSelfAffine.char2_index_two_line_and_descent
+#print axioms LocalFieldSelfAffine.zero_entry_recovery_hh1
+#print axioms LocalFieldSelfAffine.zero_entry_recovery_h1h
+#print axioms LocalFieldSelfAffine.propC2_alpha_cancellation_descent
+#print axioms LocalFieldSelfAffine.hensel_quadratic_simple_roots
+
+-- SemigroupPowerAndTelescoping.lean (8 theorems)
+#print axioms LocalFieldSelfAffine.filtration_index_prod_le
+#print axioms LocalFieldSelfAffine.dyadic_band_card_ge
+#print axioms LocalFieldSelfAffine.subfield_ramification_box_dim_bound
+#print axioms LocalFieldSelfAffine.wedderburn_orthogonal_idempotents
+#print axioms LocalFieldSelfAffine.trace_scalar_elimination
+#print axioms LocalFieldSelfAffine.centralizer_mat2_eq_scalar
+#print axioms LocalFieldSelfAffine.skolem_noether_gl2_descent
+#print axioms LocalFieldSelfAffine.semigroup_power_ad_conj_step
+
+-- ObstructionWitnesses.lean (12 theorems)
+#print axioms LocalFieldSelfAffine.frobeniusGraph_isAddSubgroup
+#print axioms LocalFieldSelfAffine.frobeniusGraph_not_preserved_by_shear
+#print axioms LocalFieldSelfAffine.frobeniusGraph_zoom_flattening
+#print axioms LocalFieldSelfAffine.scalarTwist_preserves_subfield_sq
+#print axioms LocalFieldSelfAffine.theoremC3_G_det_one
+#print axioms LocalFieldSelfAffine.theoremC3_G_inv
+#print axioms LocalFieldSelfAffine.theoremC3_crossRatio_recovery
+#print axioms LocalFieldSelfAffine.theoremC3_B2_e1_explicit_and_indep
+#print axioms LocalFieldSelfAffine.theoremC3_E_mul_table
+#print axioms LocalFieldSelfAffine.theoremC3_mod_piF_semigroup_nonzero
+#print axioms LocalFieldSelfAffine.theoremC3_lyapunov_strict_gap_real
+#print axioms LocalFieldSelfAffine.discrete_entropy_subadditivity_prod

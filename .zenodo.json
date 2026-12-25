@@ -1,0 +1,26 @@
+{
+  "title": "Exact Dimension Formulas for Planar Self-Affine Measures over Non-Archimedean Local Fields: Ultrametric Ledrappier-Young Theory, Projection Rigidity, and Minimal-Subfield Obstructions",
+  "description": "Pure-ASCII amsart manuscript, Lean 4.36.0 + Mathlib companion verification suite (4 core modules, 1,574 library lines, 44 public theorems, zero sorry, standard axioms only), and deterministic pure-stdlib Python finite-ring verification suite (controls C1-C9) establishing self-contained ultrametric Ledrappier-Young exact dimensionality (Theorem A), unconditional 1/[K:F_proj(Gamma)] projection rigidity and full-range self-affine dimension formulas (Theorem B), and minimal-subfield open-span rigidity, Frobenius-graph exclusion, and uniform proper-subfield obstructions (Theorem C) over arbitrary non-Archimedean local fields.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "FWB1997",
+      "orcid": "0009-0007-9713-4257"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "self-affine measures",
+    "non-Archimedean local fields",
+    "p-adic fractal geometry",
+    "positive characteristic",
+    "Ledrappier-Young formula",
+    "Hausdorff dimension",
+    "Furstenberg measure",
+    "CP-processes",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "notes": "Authored with AI-assisted mathematical drafting, Lean 4 formalization, and adversarial verification. All 44 Lean 4 companion theorems compile cleanly under Lean 4.36.0 + Mathlib with autoImplicit = false and depend strictly on {propext, Classical.choice, Quot.sound}."
+}
