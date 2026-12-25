@@ -90,8 +90,8 @@ theorem dyadic_band_card_ge {G : Type*} [AddCommGroup G] [Fintype G]
     exact Nat.le_mul_of_pos_left _ (hrel_one_le _ _)
   exact h1.trans (h2.trans (h3.trans h4))
 
-/-- Exact `1 / [K : F] = 1 / (e * f)` lower box-dimension scaling bound for Step P0. -/
-theorem subfield_ramification_box_dim_bound {e f m q_F : ℕ}
+/-- Real-logarithmic `1 / [K : F] = 1 / (e * f)` scaling inequality used in Lemma 5.1. -/
+theorem ramification_log_scaling_ineq {e f m q_F : ℕ}
     (he : 1 ≤ e) (hf : 1 ≤ f) (hq : 2 ≤ q_F) (hm : e ≤ m)
     {c_m : ℝ} (hc : (q_F : ℝ) ^ (m / e) ≤ c_m) :
     ((m / e : ℕ) : ℝ) / ((m : ℝ) * (f : ℝ)) ≤

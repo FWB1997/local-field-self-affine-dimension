@@ -26,12 +26,12 @@ import LocalFieldSelfAffine
 #print axioms LocalFieldSelfAffine.zero_entry_recovery_hh1
 #print axioms LocalFieldSelfAffine.zero_entry_recovery_h1h
 #print axioms LocalFieldSelfAffine.propC2_alpha_cancellation_descent
-#print axioms LocalFieldSelfAffine.hensel_quadratic_simple_roots
+#print axioms LocalFieldSelfAffine.hensel_quadratic_derivative_check
 
 -- SemigroupPowerAndTelescoping.lean (8 theorems)
 #print axioms LocalFieldSelfAffine.filtration_index_prod_le
 #print axioms LocalFieldSelfAffine.dyadic_band_card_ge
-#print axioms LocalFieldSelfAffine.subfield_ramification_box_dim_bound
+#print axioms LocalFieldSelfAffine.ramification_log_scaling_ineq
 #print axioms LocalFieldSelfAffine.wedderburn_orthogonal_idempotents
 #print axioms LocalFieldSelfAffine.trace_scalar_elimination
 #print axioms LocalFieldSelfAffine.centralizer_mat2_eq_scalar
@@ -41,7 +41,7 @@ import LocalFieldSelfAffine
 -- ObstructionWitnesses.lean (12 theorems)
 #print axioms LocalFieldSelfAffine.frobeniusGraph_isAddSubgroup
 #print axioms LocalFieldSelfAffine.frobeniusGraph_not_preserved_by_shear
-#print axioms LocalFieldSelfAffine.frobeniusGraph_zoom_flattening
+#print axioms LocalFieldSelfAffine.frobeniusGraph_power_factorization
 #print axioms LocalFieldSelfAffine.scalarTwist_preserves_subfield_sq
 #print axioms LocalFieldSelfAffine.theoremC3_G_det_one
 #print axioms LocalFieldSelfAffine.theoremC3_G_inv

@@ -1,5 +1,6 @@
 module
 
+public import LocalFieldSelfAffine.CartanAndEntropyCore
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Field.Subfield.Defs
 public import Mathlib.Algebra.Group.Subgroup.Basic
@@ -59,10 +60,9 @@ theorem frobeniusGraph_not_preserved_by_shear (R : Type*) (p : ℕ)
   have hsub := congrArg (fun z : R => z - 1) hshear
   simp at hsub
 
-/-- Zoom flattening of the Frobenius graph: if `x = t ^ k * u` and `p ≥ 2`, then
-`x ^ p = t ^ (2 * k) * (t ^ ((p - 2) * k) * u ^ p)`, so `V_Frob ∩ (t^k O_K)^2` collapses to
-`y ≡ 0 (mod t^{2k})`. -/
-theorem frobeniusGraph_zoom_flattening {R : Type*} [CommRing R] {t x u : R} {p k : ℕ}
+/-- Algebraic power factorization underlying Frobenius-graph zoom flattening: if `x = t ^ k * u`
+and `p ≥ 2`, then `x ^ p = t ^ (2 * k) * (t ^ ((p - 2) * k) * u ^ p)`. -/
+theorem frobeniusGraph_power_factorization {R : Type*} [CommRing R] {t x u : R} {p k : ℕ}
     (hp : 2 ≤ p) (hx : x = t ^ k * u) :
     x ^ p = t ^ (2 * k) * (t ^ ((p - 2) * k) * u ^ p) := by
   subst hx
@@ -277,21 +277,16 @@ theorem theoremC3_lyapunov_strict_gap_real {q_F d : ℝ} (hq : 2 ≤ q_F) (hd : 
   rw [gt_iff_lt, div_lt_div_iff₀ hd_pos hden_pos]
   nlinarith
 
-/-! ### 10. Discrete Shannon entropy subadditivity on product spaces -/
+/-! ### 10. Finite Shannon entropy subadditivity on product spaces -/
 
-/-- Discrete Shannon entropy `H(p) = ∑ x, (- p x * log (p x))` of a weight function on a finite
-type. -/
-noncomputable def discreteEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ :=
-  ∑ x : ι, Real.negMulLog (p x)
-
-/-- Subadditivity of discrete Shannon entropy for any finite joint distribution `w` on `α × β`
+/-- Subadditivity of `finite_shannon_entropy` for any finite joint distribution `w` on `α × β`
 with marginals `pX a = ∑ b, w (a, b)` and `pY b = ∑ a, w (a, b)`:
 `H(w) ≤ H(pX) + H(pY)`. -/
 theorem discrete_entropy_subadditivity_prod {α β : Type*} [Fintype α] [Fintype β]
     (w : α × β → ℝ) (hw_nonneg : ∀ ab, 0 ≤ w ab) (hw_sum : ∑ ab, w ab = 1) :
     let pX : α → ℝ := fun a => ∑ b : β, w (a, b)
     let pY : β → ℝ := fun b => ∑ a : α, w (a, b)
-    discreteEntropy w ≤ discreteEntropy pX + discreteEntropy pY := by
+    finite_shannon_entropy w ≤ finite_shannon_entropy pX + finite_shannon_entropy pY := by
   intro pX pY
   have hpX_nonneg : ∀ a, 0 ≤ pX a := fun a =>
     Finset.sum_nonneg fun b _ => hw_nonneg (a, b)
@@ -347,16 +342,17 @@ theorem discrete_entropy_subadditivity_prod {α β : Type*} [Fintype α] [Fintyp
       simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
     rw [hfact, hsum_pX, hsum_pY]
     ring
-  have htermX : ∑ ab : α × β, (-w ab * Real.log (pX ab.1)) = discreteEntropy pX := by
-    rw [Fintype.sum_prod_type, discreteEntropy]
+  have htermW : ∑ ab : α × β, Real.negMulLog (w ab) = finite_shannon_entropy w := by
+    simp only [finite_shannon_entropy, Real.negMulLog, neg_mul, Finset.sum_neg_distrib]
+  have htermX : ∑ ab : α × β, (-w ab * Real.log (pX ab.1)) = finite_shannon_entropy pX := by
+    rw [Fintype.sum_prod_type, finite_shannon_entropy, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun a _ => ?_
-    simp only [Real.negMulLog, neg_mul, pX, Finset.sum_neg_distrib, ← Finset.sum_mul]
-  have htermY : ∑ ab : α × β, (-w ab * Real.log (pY ab.2)) = discreteEntropy pY := by
-    rw [Fintype.sum_prod_type_right, discreteEntropy]
+    simp only [neg_mul, pX, Finset.sum_neg_distrib, ← Finset.sum_mul]
+  have htermY : ∑ ab : α × β, (-w ab * Real.log (pY ab.2)) = finite_shannon_entropy pY := by
+    rw [Fintype.sum_prod_type_right, finite_shannon_entropy, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun b _ => ?_
-    simp only [Real.negMulLog, neg_mul, pY, Finset.sum_neg_distrib, ← Finset.sum_mul]
-  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, htermX, htermY, hrhs_zero] at hsum_le
-  change discreteEntropy w - discreteEntropy pX - discreteEntropy pY ≤ 0 at hsum_le
+    simp only [neg_mul, pY, Finset.sum_neg_distrib, ← Finset.sum_mul]
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, htermW, htermX, htermY, hrhs_zero] at hsum_le
   linarith
 
 end

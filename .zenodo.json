@@ -1,15 +1,14 @@
 {
   "title": "Exact Dimension Formulas for Planar Self-Affine Measures over Non-Archimedean Local Fields: Ultrametric Ledrappier-Young Theory, Projection Rigidity, and Minimal-Subfield Obstructions",
-  "description": "Pure-ASCII amsart manuscript, Lean 4.36.0 + Mathlib companion verification suite (4 core modules, 1,574 library lines, 44 public theorems, zero sorry, standard axioms only), and deterministic pure-stdlib Python finite-ring verification suite (controls C1-C9) establishing self-contained ultrametric Ledrappier-Young exact dimensionality (Theorem A), unconditional 1/[K:F_proj(Gamma)] projection rigidity and full-range self-affine dimension formulas (Theorem B), and minimal-subfield open-span rigidity, Frobenius-graph exclusion, and uniform proper-subfield obstructions (Theorem C) over arbitrary non-Archimedean local fields.",
-  "upload_type": "publication",
-  "publication_type": "preprint",
+  "description": "Release v1.0.0: Pure-ASCII amsart manuscript (1,764 lines, 22 verified references), deterministic pure-stdlib Python finite-ring numerical verification suite (C1b and C2-C9, zero random seeds), and Lean 4.36.0 + Mathlib companion verification library (4 core modules + root umbrella, 1,571 library lines, 44 public theorems, zero sorry, zero warnings, autoImplicit = false, standard axioms only) establishing self-contained ultrametric Ledrappier-Young exact dimensionality (Theorem A), unconditional 1/[K:F_proj(Gamma)] projection rigidity and full-range self-affine dimension formulas under F_proj(Gamma) = K and h_full = 0 (Theorem B), and minimal-subfield open-span rigidity, Frobenius-graph exclusion, and uniform proper-subfield obstructions (Theorem C) over arbitrary non-Archimedean local fields. Companion repository: https://github.com/FWB1997/local-field-self-affine-dimension",
+  "upload_type": "software",
+  "license": "MIT",
   "creators": [
     {
       "name": "FWB1997",
       "orcid": "0009-0007-9713-4257"
     }
   ],
-  "license": "MIT",
   "keywords": [
     "self-affine measures",
     "non-Archimedean local fields",
@@ -22,5 +21,5 @@
     "Lean 4",
     "Mathlib"
   ],
-  "notes": "Authored with AI-assisted mathematical drafting, Lean 4 formalization, and adversarial verification. All 44 Lean 4 companion theorems compile cleanly under Lean 4.36.0 + Mathlib with autoImplicit = false and depend strictly on {propext, Classical.choice, Quot.sound}."
+  "notes": "Authorship & AI Transparency Notice: Authored by FWB1997 with AI-assisted mathematical drafting, Lean 4 formalization, deterministic numerical scripting, and adversarial verification under human direction and release stewardship. Machine verification of the Tier 1 algebraic, finite-partition entropy, and obstruction lemmas is provided by the Lean 4.36.0 kernel (1,571 library lines, 44 public theorems strictly within {propext, Classical.choice, Quot.sound}, zero sorry, zero warnings) and automated GitHub Actions CI."
 }

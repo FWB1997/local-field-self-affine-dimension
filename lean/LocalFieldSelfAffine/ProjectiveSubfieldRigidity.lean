@@ -414,8 +414,9 @@ theorem propC2_alpha_cancellation_descent {L K : Type*} [Field L] [Field K] [Alg
     rw [heq]
     exact F.mul_mem hαd hαa_inv
 
-/-- Theorem 8: Hensel simple-root evaluation for `Q(Y) = Y^2 - Y + δ` over any commutative ring. -/
-theorem hensel_quadratic_simple_roots {R : Type*} [CommRing R] (δ : R) :
+/-- Theorem 8: Algebraic evaluation and derivative check `Q'(1) = 1` for the Hensel quadratic
+`Q(Y) = Y^2 - Y + δ` over any commutative ring. -/
+theorem hensel_quadratic_derivative_check {R : Type*} [CommRing R] (δ : R) :
     let Q : Polynomial R := Polynomial.C δ - Polynomial.X + Polynomial.X ^ 2
     Q.eval 0 = δ ∧ Q.eval 1 = δ ∧ Q.derivative.eval 0 = -1 ∧ Q.derivative.eval 1 = 1 := by
   intro Q
